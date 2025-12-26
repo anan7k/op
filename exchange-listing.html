@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exchange Listing - Moon Mark</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Rajdhani', 'Arial', sans-serif;
+            background: #0a0e1a;
+            color: #e0e7ff;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Grid Background */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 223, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 223, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Glowing orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            z-index: 0;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #ffdf00, transparent);
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #00ff88, transparent);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-50px, 50px) scale(0.9); }
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 10;
+            background: rgba(10, 14, 26, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 223, 0, 0.3);
+            padding: 20px 0;
+            box-shadow: 0 4px 30px rgba(255, 223, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #ffdf00, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: #ffdf00;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffdf00;
+            font-weight: 600;
+            font-family: 'Rajdhani', sans-serif;
+            transition: all 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffdf00;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        nav a:hover {
+            text-shadow: 0 0 15px #ffdf00;
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 0 30px rgba(255, 223, 0, 0.6));
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffdf00, #00ff88, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            color: #b4c6fc;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 223, 0, 0.3);
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin: 40px 0;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(255, 223, 0, 0.1);
+        }
+
+        .content-section h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            color: #ffdf00;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .offerings-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .offerings-list li {
+            background: rgba(255, 223, 0, 0.1);
+            border-left: 4px solid #ffdf00;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            color: #e0e7ff;
+            transition: all 0.3s ease;
+        }
+
+        .offerings-list li:hover {
+            background: rgba(255, 223, 0, 0.15);
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(255, 223, 0, 0.2);
+        }
+
+        .offerings-list li::before {
+            content: "✓";
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        /* Why Choose Section */
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .why-choose-item {
+            background: rgba(255, 223, 0, 0.1);
+            border: 1px solid rgba(255, 223, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .why-choose-item:hover {
+            background: rgba(255, 223, 0, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 223, 0, 0.3);
+        }
+
+        .why-choose-item::before {
+            content: "★";
+            display: block;
+            font-size: 2.5rem;
+            color: #ffdf00;
+            margin-bottom: 15px;
+        }
+
+        .why-choose-item p {
+            font-size: 1.1rem;
+            color: #e0e7ff;
+            line-height: 1.6;
+        }
+
+        /* CTA Button */
+        .cta-section {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffdf00, #00ff88);
+            color: #0a0e1a;
+            padding: 20px 50px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 40px rgba(255, 223, 0, 0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 223, 0, 0.6);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: rgba(15, 23, 42, 0.98);
+            border: 2px solid rgba(255, 223, 0, 0.5);
+            border-radius: 20px;
+            margin: 8% auto;
+            padding: 50px 40px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 75vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(255, 223, 0, 0.3);
+            position: relative;
+            backdrop-filter: blur(20px);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.5rem;
+            color: #ffdf00;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.2);
+            text-shadow: 0 0 10px #ffdf00;
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            font-family: 'Orbitron', monospace;
+            color: #ffdf00;
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .modal-text {
+            font-size: 1.1rem;
+            color: #b4c6fc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: rgba(255, 223, 0, 0.1);
+            border: 1px solid rgba(255, 223, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 223, 0, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 223, 0, 0.2);
+        }
+
+        .contact-label {
+            font-size: 0.9rem;
+            color: #b4c6fc;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .contact-value {
+            font-size: 1.3rem;
+            color: #ffdf00;
+            font-weight: 600;
+        }
+
+        .contact-value a {
+            color: #00ff88;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            word-break: break-all;
+        }
+
+        .contact-value a:hover {
+            color: #ffdf00;
+            text-shadow: 0 0 10px rgba(255, 223, 0, 0.5);
+        }
+
+        .social-media-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 223, 0, 0.3);
+        }
+
+        .social-media-title {
+            font-size: 1.2rem;
+            color: #ffdf00;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .social-links-modal {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links-modal a {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255, 223, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: rgba(255, 223, 0, 0.05);
+            text-decoration: none;
+        }
+
+        .social-links-modal a:hover {
+            background: rgba(255, 223, 0, 0.2);
+            border-color: #ffdf00;
+            box-shadow: 0 0 20px rgba(255, 223, 0, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .social-links-modal svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffdf00;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: rgba(10, 14, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 223, 0, 0.3);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #ffdf00;
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-section {
+            color: #b4c6fc;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .footer-section p {
+            color: #b4c6fc;
+            margin-bottom: 8px;
+        }
+
+        .footer-section a {
+            color: #b4c6fc;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: #ffdf00;
+            text-shadow: 0 0 10px rgba(255, 223, 0, 0.5);
+            padding-left: 5px;
+        }
+
+        .footer-contact-link {
+            color: #00ff88 !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact-link:hover {
+            color: #ffdf00 !important;
+            text-shadow: 0 0 10px rgba(255, 223, 0, 0.5);
+        }
+
+        .footer-social-title {
+            font-size: 1rem;
+            color: #ffdf00;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 20px 0;
+            border-top: 1px solid rgba(255, 223, 0, 0.2);
+            text-align: center;
+            color: #6b7fc9;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 223, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: rgba(255, 223, 0, 0.05);
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 223, 0, 0.2);
+            border-color: #ffdf00;
+            box-shadow: 0 0 20px rgba(255, 223, 0, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .social-links svg {
+            width: 20px;
+            height: 20px;
+            fill: #ffdf00;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            nav {
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            nav.active {
+                max-height: 300px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                padding-top: 20px;
+                text-align: center;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+
+            .content-section {
+                padding: 30px 20px;
+            }
+
+            .content-section h2 {
+                font-size: 2rem;
+            }
+
+            .offerings-list li {
+                font-size: 1rem;
+                padding: 15px 20px;
+            }
+
+            .why-choose-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-btn {
+                padding: 15px 35px;
+                font-size: 1rem;
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+                height: 40px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cyberpunk Background Effects -->
+    <div class="cyber-grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#home" class="logo" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                <img src="https://i.imgur.com/VkC6Twl.png" alt="Moon Mark Logo" class="logo-img">
+                <span class="logo-text">MOON MARK</span>
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a onclick="openAboutModal()">About</a></li>
+                    <li><a onclick="openContactModal()">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <span class="hero-icon">🚀</span>
+            <h1>Exchange Listing</h1>
+            <p>We help crypto projects secure listings on trusted centralized and decentralized exchanges, ensuring liquidity, visibility, and long-term growth.</p>
+            <div style="margin-top: 40px;">
+                <a href="https://t.me/Jaden7t" target="_blank" class="cta-btn">Request A Listing Consultation</a>
+            </div>
+        </section>
+
+        <!-- What We Offer -->
+        <section class="content-section">
+            <h2>What We Offer</h2>
+            <ul class="offerings-list">
+                <li>Listings on Tier-1, Tier-2 & emerging exchanges</li>
+                <li>Centralized (CEX) & Decentralized (DEX) listings</li>
+                <li>Negotiation of listing fees & promotional packages</li>
+                <li>Market maker & liquidity support coordination</li>
+                <li>Launch strategy & post-listing marketing support</li>
+            </ul>
+        </section>
+
+        <!-- Why Choose Moon Mark -->
+        <section class="content-section">
+            <h2>Why Choose Moon Mark</h2>
+            <div class="why-choose-grid">
+                <div class="why-choose-item">
+                    <p>Direct partnerships with top global exchanges</p>
+                </div>
+                <div class="why-choose-item">
+                    <p>Transparent pricing & realistic timelines</p>
+                </div>
+                <div class="why-choose-item">
+                    <p>End-to-end listing management</p>
+                </div>
+                <div class="why-choose-item">
+                    <p>Proven track record in the crypto industry</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <a href="https://t.me/Jaden7t" target="_blank" class="cta-btn">Request A Listing Consultation</a>
+        </section>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAboutModal()">&times;</span>
+            <h2 class="modal-title">About Moon Mark</h2>
+            <div class="modal-text">
+                <p>Moon Mark is a premier crypto marketing agency specializing in comprehensive Web3 marketing solutions. We empower blockchain projects with the marketing infrastructure they need to succeed in an increasingly competitive landscape.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeContactModal()">&times;</span>
+            <h2 class="modal-title">Contact</h2>
+            <div class="contact-item">
+                <div class="contact-label">Email</div>
+                <div class="contact-value">
+                    <a href="mailto:hello@moon-mark.com">hello@moon-mark.com</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-label">Telegram</div>
+                <div class="contact-value">
+                    <a href="https://t.me/MoonMark007" target="_blank">@MoonMark007</a>
+                </div>
+            </div>
+            
+            <div class="social-media-section">
+                <div class="social-media-title">Social Media Links</div>
+                <div class="social-links-modal">
+                    <a href="https://t.me/MoonMarkHQ" target="_blank" title="Telegram Channel">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.121.099.154.232.17.326.016.094.036.308.02.474z" fill="#ffdf00"/>
+                        </svg>
+                    </a>
+                    <a href="https://x.com/MoonMarkHQ" target="_blank" title="X / Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#ffdf00"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Moon Mark</h4>
+                <p>A leading crypto marketing agency dedicated to elevating blockchain projects through innovative strategies and proven results.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <a href="exchange-listing.html">Exchange Listing</a>
+                <a href="press-release.html">Press Release Distribution</a>
+                <a href="audit-kyc.html">Audit & KYC</a>
+                <a href="influencer-marketing.html">Influencer Marketing</a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <a onclick="openAboutModal()">About Us</a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: <a href="mailto:hello@moon-mark.com" class="footer-contact-link">hello@moon-mark.com</a></p>
+                <p>Telegram: <a href="https://t.me/MoonMark007" target="_blank" class="footer-contact-link">@MoonMark007</a></p>
+                
+                <div class="footer-social-title">Social Media</div>
+                <div class="social-links">
+                    <a href="https://t.me/MoonMarkHQ" target="_blank" title="Telegram">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.121.099.154.232.17.326.016.094.036.308.02.474z" fill="#ffdf00"/>
+                        </svg>
+                    </a>
+                    <a href="https://x.com/MoonMarkHQ" target="_blank" title="X / Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#ffdf00"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Moon Mark. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            const hamburger = document.querySelector('.hamburger');
+            nav.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        // About Modal
+        function openAboutModal() {
+            document.getElementById('aboutModal').style.display = 'block';
+            const nav = document.getElementById('mainNav');
+            const hamburger = document.querySelector('.hamburger');
+            nav.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        function closeAboutModal() {
+            document.getElementById('aboutModal').style.display = 'none';
+        }
+
+        // Contact Modal
+        function openContactModal() {
+            document.getElementById('contactModal').style.display = 'block';
+            const nav = document.getElementById('mainNav');
+            const hamburger = document.querySelector('.hamburger');
+            nav.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const aboutModal = document.getElementById('aboutModal');
+            const contactModal = document.getElementById('contactModal');
+            if (event.target == aboutModal) {
+                aboutModal.style.display = 'none';
+            }
+            if (event.target == contactModal) {
+                contactModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
